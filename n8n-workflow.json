@@ -3,34 +3,17 @@
   "nodes": [
     {
       "parameters": {
-        "jsCode": "// Get data from webhook body\nconst webhookData = $('Webhook1').item.json.body;\nconst fileData = webhookData.fileData;\nconst fileName = webhookData.fileName || 'uploaded-file';\nconst mimeType = webhookData.mimeType || 'application/octet-stream';\n\n// Decode base64 to buffer\nconst buffer = Buffer.from(fileData, 'base64');\n\n// Return with binary data\nreturn [{\n  json: {\n    filename: fileName,\n    mimetype: mimeType,\n    GEMINI_API_KEY: $('Config').item.json.GEMINI_API_KEY\n  },\n  binary: {\n    file: {\n      data: buffer.toString('base64'),\n      mimeType: mimeType,\n      fileName: fileName\n    }\n  }\n}];"
+        "jsCode": "// Get data from webhook body\nconst webhookData = $('Webhook').item.json.body;\nconst fileData = webhookData.fileData;\nconst fileName = webhookData.fileName || 'uploaded-file';\nconst mimeType = webhookData.mimeType || 'application/octet-stream';\n\n// Decode base64 to buffer\nconst buffer = Buffer.from(fileData, 'base64');\n\n// Return with binary data\nreturn [{\n  json: {\n    filename: fileName,\n    mimetype: mimeType,\n    GEMINI_API_KEY: $('Config').item.json.GEMINI_API_KEY\n  },\n  binary: {\n    file: {\n      data: buffer.toString('base64'),\n      mimeType: mimeType,\n      fileName: fileName\n    }\n  }\n}];"
       },
-      "id": "e7fade30-3875-40c9-8c98-b8f5702f6ec5",
+      "id": "e469fc18-7de1-4299-b1fc-ce6d97fa5fdd",
       "name": "Decode Base64 File",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        224,
-        48
+        -176,
+        528
       ],
       "executeOnce": true
-    },
-    {
-      "parameters": {
-        "httpMethod": "POST",
-        "path": "gemini-api",
-        "responseMode": "responseNode",
-        "options": {}
-      },
-      "id": "9df330ee-7ae7-46b8-a0c6-4e73de92b5bc",
-      "name": "Webhook1",
-      "type": "n8n-nodes-base.webhook",
-      "typeVersion": 2,
-      "position": [
-        -480,
-        96
-      ],
-      "webhookId": "gemini-api"
     },
     {
       "parameters": {
@@ -46,7 +29,7 @@
                 },
                 "conditions": [
                   {
-                    "leftValue": "={{ $('Webhook1').item.json.body.action }}",
+                    "leftValue": "={{ $('Webhook').item.json.body.action }}",
                     "rightValue": "list_stores",
                     "operator": {
                       "type": "string",
@@ -70,7 +53,7 @@
                 },
                 "conditions": [
                   {
-                    "leftValue": "={{ $('Webhook1').item.json.body.action }}",
+                    "leftValue": "={{ $('Webhook').item.json.body.action }}",
                     "rightValue": "list_docs",
                     "operator": {
                       "type": "string",
@@ -94,7 +77,7 @@
                 },
                 "conditions": [
                   {
-                    "leftValue": "={{ $('Webhook1').item.json.body.action }}",
+                    "leftValue": "={{ $('Webhook').item.json.body.action }}",
                     "rightValue": "create_store",
                     "operator": {
                       "type": "string",
@@ -118,7 +101,7 @@
                 },
                 "conditions": [
                   {
-                    "leftValue": "={{ $('Webhook1').item.json.body.action }}",
+                    "leftValue": "={{ $('Webhook').item.json.body.action }}",
                     "rightValue": "upload",
                     "operator": {
                       "type": "string",
@@ -142,7 +125,7 @@
                 },
                 "conditions": [
                   {
-                    "leftValue": "={{ $('Webhook1').item.json.body.action }}",
+                    "leftValue": "={{ $('Webhook').item.json.body.action }}",
                     "rightValue": "delete_store",
                     "operator": {
                       "type": "string",
@@ -166,7 +149,7 @@
                 },
                 "conditions": [
                   {
-                    "leftValue": "={{ $('Webhook1').item.json.body.action }}",
+                    "leftValue": "={{ $('Webhook').item.json.body.action }}",
                     "rightValue": "delete_doc",
                     "operator": {
                       "type": "string",
@@ -190,7 +173,7 @@
                 },
                 "conditions": [
                   {
-                    "leftValue": "={{ $('Webhook1').item.json.body.action }}",
+                    "leftValue": "={{ $('Webhook').item.json.body.action }}",
                     "rightValue": "chat",
                     "operator": {
                       "type": "string",
@@ -208,13 +191,13 @@
         },
         "options": {}
       },
-      "id": "75ef747c-13ba-4817-9971-9f587d907061",
+      "id": "d759e9cc-1e7f-4f03-90df-36bd34d8d22d",
       "name": "Route by Action1",
       "type": "n8n-nodes-base.switch",
       "typeVersion": 3.2,
       "position": [
-        -32,
-        16
+        -432,
+        496
       ]
     },
     {
@@ -223,13 +206,13 @@
         "responseBody": "={{ JSON.stringify({ success: true, action: 'list_stores', stores: $json.fileSearchStores || [], nextPageToken: $json.nextPageToken || null }) }}",
         "options": {}
       },
-      "id": "fcc4d4a8-523d-4cb6-a074-29d626699529",
+      "id": "7f5137da-5d67-46e3-a2cf-99b673f3b49a",
       "name": "Respond List Stores1",
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.1,
       "position": [
-        448,
-        -384
+        48,
+        96
       ]
     },
     {
@@ -238,13 +221,13 @@
         "responseBody": "={{ JSON.stringify({ success: true, action: 'list_docs', documents: $json.documents || [], nextPageToken: $json.nextPageToken || null }) }}",
         "options": {}
       },
-      "id": "644d57cf-ba66-4663-a642-c3b23fbf3f7b",
+      "id": "e494ac8d-3670-46cb-bf76-e5fd2879b363",
       "name": "Respond List Docs1",
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.1,
       "position": [
-        448,
-        -240
+        48,
+        240
       ]
     },
     {
@@ -253,13 +236,13 @@
         "responseBody": "={{ JSON.stringify({ success: !$json.error && $json.name, action: 'create_store', store: $json.error ? null : ($json.name ? $json : null), error: $json.error ? ($json.error.message || $json.error.code || JSON.stringify($json.error)) : ($json.name ? null : 'Store creation failed - invalid response'), rawResponse: $json }) }}",
         "options": {}
       },
-      "id": "d4720340-86bc-4bcc-942e-4993a108e2b8",
+      "id": "1b9fcdc1-8f90-420f-814f-9c6b0bc957b9",
       "name": "Respond Create Store1",
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.1,
       "position": [
-        448,
-        -96
+        48,
+        384
       ]
     },
     {
@@ -268,13 +251,13 @@
         "responseBody": "={{ JSON.stringify({ success: true, action: 'upload', data: $json }) }}",
         "options": {}
       },
-      "id": "6add42b7-7a2f-46c6-bd6f-82179f85b412",
+      "id": "f36ce9cd-6d83-429e-9a57-5c19db0b235d",
       "name": "Respond Upload1",
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.1,
       "position": [
-        672,
-        48
+        272,
+        528
       ]
     },
     {
@@ -283,13 +266,13 @@
         "responseBody": "={{ JSON.stringify({ success: true, action: 'delete_store', message: 'Store deleted' }) }}",
         "options": {}
       },
-      "id": "2d225e16-7c46-4750-bee8-eaef62a27d2c",
+      "id": "66f4fe46-94cc-443d-8834-e99e693750a9",
       "name": "Respond Delete Store1",
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.1,
       "position": [
-        448,
-        176
+        48,
+        656
       ]
     },
     {
@@ -298,13 +281,13 @@
         "responseBody": "={{ JSON.stringify({ success: true, action: 'delete_doc', message: 'Document deleted' }) }}",
         "options": {}
       },
-      "id": "06dd0552-f1fb-45df-a285-7dfe3effa1de",
+      "id": "e04ac27a-3441-43b2-ab14-5321fa69031f",
       "name": "Respond Delete Doc1",
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.1,
       "position": [
-        448,
-        320
+        48,
+        800
       ]
     },
     {
@@ -313,13 +296,13 @@
         "responseBody": "={{ JSON.stringify($json) }}",
         "options": {}
       },
-      "id": "792748bd-2237-4f3d-97e1-e4df63d63844",
+      "id": "e27b7af3-463d-4678-8880-56fca2d78416",
       "name": "Respond Chat1",
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.1,
       "position": [
-        672,
-        464
+        272,
+        944
       ]
     },
     {
@@ -336,18 +319,27 @@
         },
         "options": {}
       },
-      "id": "60a8aaf0-eb1f-417c-8aff-a8560c6c0fab",
+      "id": "316af4cc-0af1-4877-8ff4-b9dd0eeec07a",
       "name": "Config",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        -272,
-        96
+        -672,
+        576
       ]
     },
     {
       "parameters": {
         "url": "https://generativelanguage.googleapis.com/v1beta/fileSearchStores",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "pageToken",
+              "value": "={{ $('Webhook').item.json.body.pageToken || '' }}"
+            }
+          ]
+        },
         "sendHeaders": true,
         "headerParameters": {
           "parameters": [
@@ -357,29 +349,29 @@
             }
           ]
         },
-        "sendQuery": true,
-        "queryParameters": {
-          "parameters": [
-            {
-              "name": "pageToken",
-              "value": "={{ $('Webhook1').item.json.body.pageToken || '' }}"
-            }
-          ]
-        },
         "options": {}
       },
-      "id": "eb5e2d4e-ee81-4f18-b39f-5fc0710a2c11",
+      "id": "9adcd617-5e4f-4171-ac7e-3e18795eae54",
       "name": "List Stores",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        224,
-        -384
+        -176,
+        96
       ]
     },
     {
       "parameters": {
-        "url": "=https://generativelanguage.googleapis.com/v1beta/fileSearchStores/{{ $('Webhook1').item.json.body.storeId }}/documents",
+        "url": "=https://generativelanguage.googleapis.com/v1beta/fileSearchStores/{{ $('Webhook').item.json.body.storeId }}/documents",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "pageToken",
+              "value": "={{ $('Webhook').item.json.body.pageToken || '' }}"
+            }
+          ]
+        },
         "sendHeaders": true,
         "headerParameters": {
           "parameters": [
@@ -389,24 +381,15 @@
             }
           ]
         },
-        "sendQuery": true,
-        "queryParameters": {
-          "parameters": [
-            {
-              "name": "pageToken",
-              "value": "={{ $('Webhook1').item.json.body.pageToken || '' }}"
-            }
-          ]
-        },
         "options": {}
       },
-      "id": "cc309e07-dcad-47f5-b471-ddce3e0a57d7",
+      "id": "4a354b64-64c0-4b77-bbc4-a4515b0d9c2f",
       "name": "List Documents",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        224,
-        -240
+        -176,
+        240
       ]
     },
     {
@@ -428,22 +411,22 @@
         },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ displayName: $('Webhook1').item.json.body.displayName }) }}",
+        "jsonBody": "={{ JSON.stringify({ displayName: $('Webhook').item.json.body.displayName }) }}",
         "options": {}
       },
-      "id": "711e5bbf-c9b6-42fe-bf84-057ea817e9b7",
+      "id": "bacc4604-4605-4da0-8310-f930a67c488a",
       "name": "Create Store",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        224,
-        -96
+        -176,
+        384
       ]
     },
     {
       "parameters": {
         "method": "POST",
-        "url": "=https://generativelanguage.googleapis.com/upload/v1beta/fileSearchStores/{{ $('Webhook1').item.json.body.storeId }}:uploadToFileSearchStore",
+        "url": "=https://generativelanguage.googleapis.com/upload/v1beta/fileSearchStores/{{ $('Webhook').item.json.body.storeId }}:uploadToFileSearchStore",
         "sendHeaders": true,
         "headerParameters": {
           "parameters": [
@@ -478,19 +461,19 @@
         },
         "options": {}
       },
-      "id": "6abdaefd-6813-4dbb-9b8e-d5d8407674e7",
+      "id": "db4a9827-d259-4b33-92e3-6fa22a73d5c8",
       "name": "Upload to Gemini",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        448,
-        48
+        48,
+        528
       ]
     },
     {
       "parameters": {
         "method": "DELETE",
-        "url": "=https://generativelanguage.googleapis.com/v1beta/fileSearchStores/{{ $('Webhook1').item.json.body.storeId }}?force=true",
+        "url": "=https://generativelanguage.googleapis.com/v1beta/fileSearchStores/{{ $('Webhook').item.json.body.storeId }}?force=true",
         "sendHeaders": true,
         "headerParameters": {
           "parameters": [
@@ -502,19 +485,19 @@
         },
         "options": {}
       },
-      "id": "50b181fd-ca61-4401-9ef2-ef6aaa99e233",
+      "id": "ff5cb8c0-565e-4cc1-a36d-d1649ae2d512",
       "name": "Delete Store",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        224,
-        176
+        -176,
+        656
       ]
     },
     {
       "parameters": {
         "method": "DELETE",
-        "url": "=https://generativelanguage.googleapis.com/v1beta/fileSearchStores/{{ $('Webhook1').item.json.body.storeId }}/documents/{{ $('Webhook1').item.json.body.documentId }}?force=true",
+        "url": "=https://generativelanguage.googleapis.com/v1beta/fileSearchStores/{{ $('Webhook').item.json.body.storeId }}/documents/{{ $('Webhook').item.json.body.documentId }}?force=true",
         "sendHeaders": true,
         "headerParameters": {
           "parameters": [
@@ -526,13 +509,13 @@
         },
         "options": {}
       },
-      "id": "abf28acf-3e1e-450c-83a6-5652d8071c56",
+      "id": "8aed6c09-d8f0-4e83-b0eb-c4920a8ada84",
       "name": "Delete Document",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        224,
-        320
+        -176,
+        800
       ]
     },
     {
@@ -554,30 +537,47 @@
         },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={\n  \"contents\": [\n    {\n      \"role\": \"user\",\n      \"parts\": [{ \"text\": \"{{ $('Webhook1').item.json.body.message }}\" }]\n    }\n  ],\n  \"tools\": [\n    {\n      \"fileSearch\": {\n        \"fileSearchStoreNames\": [\"fileSearchStores/{{ $('Webhook1').item.json.body.storeId }}\"],\n        \"topK\": 5\n      }\n    }\n  ]\n}",
+        "jsonBody": "={\n  \"contents\": [\n    {\n      \"role\": \"user\",\n      \"parts\": [{ \"text\": \"{{ $('Webhook').item.json.body.message }}\" }]\n    }\n  ],\n  \"tools\": [\n    {\n      \"fileSearch\": {\n        \"fileSearchStoreNames\": [\"fileSearchStores/{{ $('Webhook').item.json.body.storeId }}\"],\n        \"topK\": 5\n      }\n    }\n  ]\n}",
         "options": {}
       },
-      "id": "66a25a03-96f5-4108-ac63-c125f4f321d1",
+      "id": "3e3cbfbb-beee-478a-9fc5-0970fa00d701",
       "name": "Chat with Gemini",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        224,
-        464
+        -176,
+        944
       ]
     },
     {
       "parameters": {
         "jsCode": "const response = items[0].json;\nlet answer = '';\n\nif (response.candidates && response.candidates[0] && response.candidates[0].content && response.candidates[0].content.parts) {\n  answer = response.candidates[0].content.parts.map(p => p.text || '').join('');\n}\n\nreturn [{ json: { success: true, action: 'chat', answer: answer } }];"
       },
-      "id": "b21c71c2-6a5d-48d5-95a4-aaf9dca12cc5",
+      "id": "0cfeb207-a194-47f8-88ea-95592994b437",
       "name": "Extract Answer",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        448,
-        464
+        48,
+        944
       ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "gemini-file-manager",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -912,
+        576
+      ],
+      "id": "275f5b50-eebd-40e6-9102-8e5ebf07516a",
+      "name": "Webhook",
+      "webhookId": "gemini-file-manager"
     }
   ],
   "pinData": {},
@@ -587,17 +587,6 @@
         [
           {
             "node": "Upload to Gemini",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Webhook1": {
-      "main": [
-        [
-          {
-            "node": "Config",
             "type": "main",
             "index": 0
           }
@@ -750,6 +739,17 @@
         [
           {
             "node": "Respond Chat1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Config",
             "type": "main",
             "index": 0
           }
